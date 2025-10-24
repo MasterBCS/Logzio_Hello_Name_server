@@ -1,0 +1,8 @@
+services:
+  logzio:
+    image: logzio
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - 8888:8888

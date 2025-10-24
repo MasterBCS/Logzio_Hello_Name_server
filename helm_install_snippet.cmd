@@ -1,0 +1,21 @@
+helm install -namespace monitoring --create-namespace \
+  --set global.logzioRegion='us' \
+  --set global.env_id='HelloWorldCandidate' \
+  --set global.logzioLogsToken='UJwWcKremZivdEmFsWlXJdPDabVXjvRZ' \
+  --set global.logzioLogsToken='UJwWcKremZivdEmFsWlXJdPDabVXjvRZ' \
+  --set logs.enabled=true \
+  --set logzio-logs-collector.enabled=true \
+  --set logzio-fluentd.enabled=false \
+  --set logzio-k8s-telemetry.metrics.enabled=true \
+  --set global.logzioMetricsToken='RmXqdNkDMRjSVBdgQqfSjgKuqZQVCoZa' \
+  --set logzio-k8s-telemetry.applicationMetrics.enabled=true \
+  --set logzio-k8s-telemetry.enableMetricsFilter.eks=true \
+  --set logzio-k8s-telemetry.k8sObjectsConfig.enabled=true \
+  --set logzio-apm-collector.enabled=true \
+  --set global.logzioTracesToken='DyhwwjcExwYnQnBdwqrPtHsKVcWervDg' \
+  --set logzio-apm-collector.spm.enabled=true \
+  --set global.logzioSpmToken='RmXqdNkDMRjSVBdgQqfSjgKuqZQVCoZa' \
+  --set logzio-apm-collector.serviceGraph.enabled=true \
+  --set securityReport.enabled=true \
+  --set deployEvents.enabled=true \
+logzio-monitoring logzio-helm/logzio-monitoring
